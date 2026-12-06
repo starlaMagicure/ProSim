@@ -1,13 +1,17 @@
 from physics import (calc_vel,calc_ftime,calc_posn,calc_range,max_height,gen_trajectory)
 
-from flask import Flask, request
+import os
+from flask import Flask, request, send_from_directory
 from flask_cors import CORS
 
-app = Flask(__name__) #create application
+#app = Flask(__name__) #create application
+app = Flask(__name__, static_folder="../Frontend", static_url_path="")
 CORS(app)
 @app.route("/") #decorator - connects url "/" is home page... runs the fxn right below it
 def home():
-    return "Welcome to ProSim - projectile simulator" #homepage
+    #return "Welcome to ProSim - projectile simulator" #homepage
+    return send_from_directory(app.static_folder, "index.html")
+
 
 @app.route("/about")
 def about():
@@ -46,7 +50,8 @@ def simulate():
 
 
 if __name__ == "__main__":
-    app.run(host="127.0.0.1", port=5000, debug=False)
+    app.run(host="0.0.0.0", port=int(os.environ.get("PORT", 5000)))
+   # app.run(host="127.0.0.1", port=5000, debug=False)
     #app.run(debug=True) #autoReload
 
 
