@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>ProSim</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <h1>ProSim</h1>
+        <h2>Projectile Simulator</h2>
+        <p style="font-size: 10px;">Refresh to stop simulation</p>
+    </header>
+    <main>
+        <!-- <section class="controls">
+            <h3> Simulation parameters </h3>
+            <label for="speed">Initial Speed (m/s)</label>
+            <input type="number" id="speed" value="20"> 
+
+            <label for = "angle"> launch angle (degrees) </label>
+            <input type="number" id="angle" value="45"> 
+
+            <label for="height"> Launch height (m)</label>
+            <input type="number" id="height" value="1"> 
+            <label for="planet">Select planet (gravity) </label>
+            <select id="planet">
+                <option value="9.81"> Earth</option>
+                <option value="3.71"> Mars</option>
+                <option value="1.62"> Moon</option>
+                <option value="24.79"> Jupiter</option>
+                <option value="10.44"> Saturn</option>
+                <option value="8.87"> Venus</option>
+                <option value="3.7"> Mercury</option>
+                <option value="8.69"> Uranus</option>
+                <option value="11.5"> Neptune</option>
+            </select> <br>
+            <p> Gravity: <span id="gravityDisplay">9.81</span> m/s²</p>
+            <button id="simulatebutton"> Simulate </button>
+
+
+        </section>
+
+        <section class="results">
+            <h3>Results</h3>
+            <div id="output">
+                Simulation will be here
+            </div>
+            <canvas id="trajectoryCanvas" width="1200" height = "350"></canvas>
+            <div class="zooming">
+                <label for="zoom">Zoom</label>
+                <input 
+                type = "range"
+                id ="zoom"
+                min = "1"
+                max = "20"
+                value="8"
+                step = "0.5 ">
+            </div>
+        </section> -->
+
+         <section class="controls">
+        <h3>Simulation Parameters</h3>
+
+        <div class="parameter-grid">
+
+            <div class="field">
+                <label for="speed">Initial Speed (m/s)</label>
+                <input type="number" id="speed" value="20">
+            </div>
+
+            <div class="field">
+                <label for="angle">Launch Angle (degrees)</label>
+                <input type="number" id="angle" value="45">
+            </div>
+
+            <div class="field">
+                <label for="height">Launch Height (m)</label>
+                <input type="number" id="height" value="1">
+            </div>
+
+            <div class="field planet-field">
+                <label for="planet">Select Planet</label>
+                <select id="planet">
+                    <option value="9.81">Earth</option>
+                    <option value="3.71">Mars</option>
+                    <option value="1.62">Moon</option>
+                    <option value="24.79">Jupiter</option>
+                    <option value="10.44">Saturn</option>
+                    <option value="8.87">Venus</option>
+                    <option value="3.7">Mercury</option>
+                    <option value="8.69">Uranus</option>
+                    <option value="11.15">Neptune</option>
+                </select>
+
+                <p>Gravity: <span id="gravityDisplay">9.81</span> m/s²</p>
+            </div>
+
+        </div>
+
+        <button id="simulatebutton">SIMULATE</button>
+    </section>
+
+    <div class="workspace">
+
+        <section class="results">
+            <h3>Results</h3>
+            <div id="output">Simulation will be here</div>
+        </section>
+
+        <section class="graph-panel">
+            <h3>Trajectory</h3>
+
+            <canvas id="trajectoryCanvas"
+                    width="800"
+                    height="350"></canvas>
+
+            <div class="zoom-control">
+                <label for="zoom">Zoom</label>
+                <input
+                    type="range"
+                    id="zoom"
+                    min="1"
+                    max="20"
+                    value="8"
+                    step="0.5">
+            </div>
+        </section>
+
+    </div>
+    </main>
+    <script src="script.js"></script>
+</body>
+</html>

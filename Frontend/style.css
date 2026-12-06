@@ -1,0 +1,202 @@
+*{box-sizing: border-box;}
+
+body{
+    margin:0;
+    padding: 25px 4%;
+    background: #eeeeee;
+    color:#222222;
+    font-family: Arial,sans-serif;
+
+}
+
+header{
+    text-align: center;
+    margin-bottom: 32px;
+
+}
+
+header h1{
+    font-family: Georgia, 'Times New Roman', Times, serif;
+    font-size: 42;
+    margin: 0 0 6px ;
+    letter-spacing: 2.5px;
+}
+
+header h2{
+    font-size: 17px;
+    font-family: 'Courier New', Courier, monospace;
+    font-weight: normal;
+    color: #666666;
+    margin: 0;
+}
+
+.controls{
+    background: #ffffff;
+    border: 1px solid #cccccc;
+    padding:22px;
+    margin-bottom: 22px;
+}
+
+.controls h3{
+    margin-top: 0;
+    margin-bottom: 20px;
+    font-size:17px;
+}
+
+.parameter-grid{
+    display: grid;
+    grid-template-columns: repeat(4,minmax(0,1fr));
+    gap : 20px;
+}
+
+.field{
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.field label{
+    font-size: 13px;
+    font-family: 'Courier New', Courier, monospace;
+    color: #555555;
+    }
+
+.field input, .field select {
+    width:100%;
+    min-width: 0;
+    padding: 5px;
+    border: 1px solid #aaaaaa;
+    background: #f8f8f8;
+    color: #222222;
+    font-size: 14px;
+    border-radius: 4px;
+}
+
+.field input:focus,
+.field select:focus{
+    outline: 2px dashed #777777;
+    outline-offset: 1px;
+}
+
+.planet-field p{
+    margin: 0;
+    font-size: 12px;
+    color: #777777;
+
+}
+
+#simulatebutton{
+    display: block;
+    margin: 24px auto 0;
+    padding: 12px 55px;
+    background: #222222;
+    color: #ffffff;
+    border: 1px solid #222222;
+    border-radius: 3px;
+    font-size: 20px;
+    font-family: 'Lucida Sans', 'Lucida Sans Regular', 'Lucida Grande', 'Lucida Sans Unicode', Geneva, Verdana, sans-serif;
+    letter-spacing: 3px;
+    cursor: pointer;
+}
+
+#simulatebutton:hover {
+    background: rgb(96, 96, 195);
+    letter-spacing: 1px;
+}
+
+#simulatebutton:active {
+    background: #777777;
+}
+
+
+.workspace{
+    display: grid;
+    grid-template-columns: minmax(220px, 0.7fr) minmax(0, 2.3fr);
+    gap: 22px;
+    align-items: stretch;
+}
+
+.results,.graph-panel{
+    background-color: #ffffff;
+     order: 1px solid #cccccc;
+    padding: 22px;
+    min-width: 0;
+}
+
+.results h3, .graph-panel h3{
+    margin-top: 0;
+    margin-bottom: 20px;
+    font-size: 17px;
+
+}
+
+#output{
+    color: #444444;
+    font-size: 14px;
+    line-height: 1.8;
+}
+
+#output p {
+    padding-bottom: 8px;
+    border-bottom: 1px solid #eeeeee;
+}
+
+#trajectoryCanvas {
+    display: block;
+    width: 100%;
+    height: auto;
+    max-width: 100%;
+}
+
+.zoom-control {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    margin-top: 16px;
+    font-size: 13px;
+    color: #555555;
+}
+
+.zoom-control input {
+    flex: 1;
+    min-width: 0;
+    cursor: pointer;
+    accent-color: #444444;
+}
+
+/* for tablet */
+
+@media (max-width: 900px) {
+    .parameter-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .workspace {
+        grid-template-columns: 1fr 2fr;
+    }
+}
+
+/* for mobile */
+@media (max-width: 600px) {
+    body {
+        padding: 18px 4%;
+    }
+
+    header h1 {
+        font-size: 34px;
+    }
+
+    .parameter-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .workspace {
+        grid-template-columns: 1fr;
+    }
+
+    .controls,
+    .results,
+    .graph-panel {
+        padding: 16px;
+    }
+}
